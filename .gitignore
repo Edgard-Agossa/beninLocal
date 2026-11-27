@@ -1,0 +1,21 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Réglages locaux et secrets
+appsettings.Local.json
+.env
+.env.local
+.env.*.local
+
+# Node / front
+node_modules/
+dist/
+
+# Éditeurs
+.idea/
+.vscode/*
+!.vscode/extensions.json
