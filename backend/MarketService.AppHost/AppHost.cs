@@ -1,4 +1,11 @@
 var builder = DistributedApplication.CreateBuilder(args);
-builder.AddProject<Projects.MarketService>("marketservice");
+
+var postgres = builder.AddPostgres("postgres")
+    .WithImageTag("16-alpine");
+var marketDb = postgres.AddDatabase("marketdb");
+
+builder.AddProject<Projects.MarketService>("marketservice")
+    .WithReference(marketDb)
+    .WaitFor(marketDb);
 
 builder.Build().Run();
